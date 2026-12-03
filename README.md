@@ -18,7 +18,7 @@ npm start
 
 `public/` papkasida oddiy HTML + CSS + JavaScript (`fetch`). Backend bilan bitta serverda ochiladi.
 
-Dizayn: Three.js bilan 3D sahna (panja, ip koptok, suyak), maxsus kursor, scroll animatsiyalari,
+Dizayn: maxsus kursor, scroll animatsiyalari,
 3D egiladigan kartochkalar, magnit tugmalar, marquee, shisha (glass) effekti, sahifalar orasida silliq o'tish.
 `prefers-reduced-motion` yoqilgan bo'lsa, animatsiyalar o'chadi.
 

@@ -18,7 +18,7 @@ const app = express()
 // Hostingda (Render va h.k.) so'rovlar proxy orqali keladi: rate-limit har bir foydalanuvchining haqiqiy IP'sini ko'rishi uchun
 app.set('trust proxy', 1)
 
-// javoblarni gzip bilan siqamiz: JS/CSS/JSON ~3-4 barobar kichrayadi (3D kutubxona 1.3 MB -> ~0.3 MB)
+// javoblarni gzip bilan siqamiz: JS/CSS/JSON ~3-4 barobar kichrayadi
 app.use(compression())
 
 // Security (D26): ImageKit va Unsplash rasmlari sahifada ko'rinishi uchun img-src ga ruxsat beramiz
@@ -53,8 +53,6 @@ app.use('/api-docs', swaggerUI.serve, swaggerUI.setup(swaggerSpec, {
 
 // Frontend (public papkasi): http://localhost:4000
 app.use(express.static(fileURLToPath(new URL('../public', import.meta.url))))
-// 3D sahna uchun Three.js kutubxonasi
-app.use('/vendor/three', express.static(fileURLToPath(new URL('../node_modules/three/build', import.meta.url)), { maxAge: '30d' }))
 
 app.use(generalLimiter)
 app.use('/auth', authRoutes)

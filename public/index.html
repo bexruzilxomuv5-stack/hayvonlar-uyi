@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="uz">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hayvonlar Uyi: yangi do'st toping</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700;800&display=swap">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div id="progress" class="progress"></div>
+    <div id="cursor-ring" class="cursor-ring"><span class="cursor-ring__label">Ko'rish</span></div>
+    <div id="cursor-dot" class="cursor-dot"></div>
+    <div class="noise"></div>
+
+    <header id="header" class="header">
+        <div class="container header__inner">
+            <a href="#pets" class="logo">
+                <span class="logo__icon"><svg class="icon"><use href="/icons.svg#paw-print"></use></svg></span>
+                <span>Hayvonlar<b>Uyi</b></span>
+            </a>
+            <nav id="nav" class="nav"></nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <!-- ================= E'LONLAR (BOSH SAHIFA) ================= -->
+        <section id="view-pets" class="view">
+            <div class="hero">
+                <!-- Foto: Unsplash (bepul litsenziya) -->
+                <img class="hero__photo" data-parallax="0.25" alt=""
+                    src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=1920&q=75&auto=format&fit=crop">
+                <div class="hero__shade"></div>
+                <canvas id="hero-canvas" class="hero__canvas"></canvas>
+                <div class="hero__blob hero__blob--1" data-parallax="0.15"></div>
+                <div class="hero__blob hero__blob--2" data-parallax="-0.1"></div>
+                <div class="hero__blob hero__blob--3" data-parallax="0.22"></div>
+
+                <div class="container hero__content">
+                    <span class="eyebrow reveal">
+                        <span class="eyebrow__dot"></span>
+                        Uy hayvonlarini asrab olish platformasi
+                    </span>
+                    <h1 class="hero__title">
+                        <span class="line"><span class="line__inner">Yangi do'st</span></span>
+                        <span class="line"><span class="line__inner"><em>sizni kutmoqda</em></span></span>
+                    </h1>
+                    <p class="hero__text reveal">
+                        Boqim uylaridagi mushuk, it va boshqa jajji do'stlarga mehribon uy bering.
+                        Bir necha bosishda e'lonni toping, so'rov yuboring, tasdiq xatini oling.
+                    </p>
+                    <div class="hero__actions reveal">
+                        <button type="button" class="btn btn--primary btn--lg magnetic" data-scroll-to="catalog">
+                            E'lonlarni ko'rish <svg class="icon btn__arrow"><use href="/icons.svg#arrow-right"></use></svg>
+                        </button>
+                        <a href="#auth" class="btn btn--glass btn--lg magnetic" data-auth-tab="register" data-role="shelter">Boqim uyi bo'lish</a>
+                    </div>
+                </div>
+
+                <button type="button" class="scroll-hint" data-scroll-to="how" aria-label="Pastga">
+                    <span class="scroll-hint__mouse"><span></span></span>
+                    <span>Pastga aylantiring</span>
+                </button>
+            </div>
+
+            <div class="marquee" aria-hidden="true">
+                <div class="marquee__track">
+                    <span><svg class="icon"><use href="/icons.svg#dog"></use></svg>It</span><span class="marquee__star"><svg class="icon"><use href="/icons.svg#sparkles"></use></svg></span>
+                    <span><svg class="icon"><use href="/icons.svg#cat"></use></svg>Mushuk</span><span class="marquee__star"><svg class="icon"><use href="/icons.svg#sparkles"></use></svg></span>
+                    <span><svg class="icon"><use href="/icons.svg#bird"></use></svg>Qush</span><span class="marquee__star"><svg class="icon"><use href="/icons.svg#sparkles"></use></svg></span>
+                    <span><svg class="icon"><use href="/icons.svg#rabbit"></use></svg>Quyon</span><span class="marquee__star"><svg class="icon"><use href="/icons.svg#sparkles"></use></svg></span>
+                    <span><svg class="icon"><use href="/icons.svg#horse"></use></svg>Ot</span><span class="marquee__star"><svg class="icon"><use href="/icons.svg#sparkles"></use></svg></span>
+                    <span><svg class="icon"><use href="/icons.svg#turtle"></use></svg>Toshbaqa</span><span class="marquee__star"><svg class="icon"><use href="/icons.svg#sparkles"></use></svg></span>
+                    <span><svg class="icon"><use href="/icons.svg#fish"></use></svg>Baliq</span><span class="marquee__star"><svg class="icon"><use href="/icons.svg#sparkles"></use></svg></span>
+                    <span><svg class="icon"><use href="/icons.svg#heart"></use></svg>Mehr</span><span class="marquee__star"><svg class="icon"><use href="/icons.svg#sparkles"></use></svg></span>
+                    <span><svg class="icon"><use href="/icons.svg#house"></use></svg>Yangi uy</span><span class="marquee__star"><svg class="icon"><use href="/icons.svg#sparkles"></use></svg></span>
+                    <span><svg class="icon"><use href="/icons.svg#dog"></use></svg>It</span><span class="marquee__star"><svg class="icon"><use href="/icons.svg#sparkles"></use></svg></span>
+                    <span><svg class="icon"><use href="/icons.svg#cat"></use></svg>Mushuk</span><span class="marquee__star"><svg class="icon"><use href="/icons.svg#sparkles"></use></svg></span>
+                    <span><svg class="icon"><use href="/icons.svg#bird"></use></svg>Qush</span><span class="marquee__star"><svg class="icon"><use href="/icons.svg#sparkles"></use></svg></span>
+                    <span><svg class="icon"><use href="/icons.svg#rabbit"></use></svg>Quyon</span><span class="marquee__star"><svg class="icon"><use href="/icons.svg#sparkles"></use></svg></span>
+                    <span><svg class="icon"><use href="/icons.svg#horse"></use></svg>Ot</span><span class="marquee__star"><svg class="icon"><use href="/icons.svg#sparkles"></use></svg></span>
+                    <span><svg class="icon"><use href="/icons.svg#turtle"></use></svg>Toshbaqa</span><span class="marquee__star"><svg class="icon"><use href="/icons.svg#sparkles"></use></svg></span>
+                    <span><svg class="icon"><use href="/icons.svg#fish"></use></svg>Baliq</span><span class="marquee__star"><svg class="icon"><use href="/icons.svg#sparkles"></use></svg></span>
+                    <span><svg class="icon"><use href="/icons.svg#heart"></use></svg>Mehr</span><span class="marquee__star"><svg class="icon"><use href="/icons.svg#sparkles"></use></svg></span>
+                    <span><svg class="icon"><use href="/icons.svg#house"></use></svg>Yangi uy</span><span class="marquee__star"><svg class="icon"><use href="/icons.svg#sparkles"></use></svg></span>
+                </div>
+            </div>
+
+            <div id="how" class="container section">
+                <div class="section__head reveal">
+                    <span class="section__kicker">Qanday ishlaydi</span>
+                    <h2 class="section__title">Uch qadamda <em>yangi oila</em></h2>
+                </div>
+                <div class="steps">
+                    <div class="step reveal" style="--i:0">
+                        <div class="step__media">
+                            <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=600&q=70&auto=format&fit=crop" alt="" loading="lazy">
+                            <span class="step__num">01</span>
+                        </div>
+                        <div class="step__body">
+                            <div class="step__icon"><svg class="icon"><use href="/icons.svg#search"></use></svg></div>
+                            <h3>E'lonni toping</h3>
+                            <p>Tur va shahar bo'yicha filtrlab, o'zingizga mos do'stni tanlang.</p>
+                        </div>
+                    </div>
+                    <div class="step reveal" style="--i:1">
+                        <div class="step__media">
+                            <img src="https://images.unsplash.com/photo-1526336024174-e58f5cdd8e13?w=600&q=70&auto=format&fit=crop" alt="" loading="lazy">
+                            <span class="step__num">02</span>
+                        </div>
+                        <div class="step__body">
+                            <div class="step__icon"><svg class="icon"><use href="/icons.svg#send"></use></svg></div>
+                            <h3>So'rov yuboring</h3>
+                            <p>"Asrab olmoqchiman" tugmasini bosing va o'zingiz haqingizda yozing.</p>
+                        </div>
+                    </div>
+                    <div class="step reveal" style="--i:2">
+                        <div class="step__media">
+                            <img src="https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?w=600&q=70&auto=format&fit=crop" alt="" loading="lazy">
+                            <span class="step__num">03</span>
+                        </div>
+                        <div class="step__body">
+                            <div class="step__icon"><svg class="icon"><use href="/icons.svg#house"></use></svg></div>
+                            <h3>Tasdiqni oling</h3>
+                            <p>Boqim uyi tasdiqlagach, emailingizga quvonchli xabar keladi.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="catalog" class="container section">
+                <div class="section__head reveal">
+                    <span class="section__kicker">Katalog</span>
+                    <h2 class="section__title">Ular <em>uy kutmoqda</em></h2>
+                </div>
+
+                <form id="filter-form" class="filter-panel reveal" role="search">
+                    <div class="filter-panel__row">
+                        <label class="search-box">
+                            <svg class="icon search-box__icon"><use href="/icons.svg#search"></use></svg>
+                            <input name="city" type="text" autocomplete="off" aria-label="Shahar bo'yicha qidirish"
+                                placeholder="Shahar: Toshkent, Samarqand...">
+                            <button type="button" class="search-box__clear hidden" data-clear-city aria-label="Qidiruvni tozalash">
+                                <svg class="icon"><use href="/icons.svg#x"></use></svg>
+                            </button>
+                            <kbd class="search-box__kbd" title="Qidiruvga o'tish">/</kbd>
+                        </label>
+                        <button type="button" id="filter-reset" class="filter-reset hidden">
+                            <svg class="icon"><use href="/icons.svg#x"></use></svg>Filtrlarni tozalash
+                        </button>
+                    </div>
+
+                    <div class="species-chips" id="species-chips" role="group" aria-label="Hayvon turi"></div>
+
+                    <!-- tanlangan tur shu yerda saqlanadi (chiplar uni boshqaradi) -->
+                    <select name="species" class="visually-hidden" aria-hidden="true" tabindex="-1">
+                        <option value="">Barcha turlar</option>
+                    </select>
+                    <button type="submit" class="visually-hidden" tabindex="-1">Qidirish</button>
+                </form>
+
+                <p id="pets-count" class="pets-count"></p>
+                <div id="pets-grid" class="grid"></div>
+            </div>
+        </section>
+
+        <!-- ================= KIRISH / RO'YXATDAN O'TISH ================= -->
+        <section id="view-auth" class="view hidden">
+            <div class="container auth">
+                <div class="auth__aside">
+                    <!-- Foto: Unsplash (bepul litsenziya) -->
+                    <img class="auth__photo" alt=""
+                        src="https://images.unsplash.com/photo-1544568100-847a948585b9?w=1200&q=75&auto=format&fit=crop">
+                    <div class="auth__orb"></div>
+                    <span class="section__kicker">Xush kelibsiz</span>
+                    <h2 class="auth__title">Har bir hayvon <em>mehrga</em> loyiq</h2>
+                    <p class="muted">Asrab oluvchi bo'lib do'st toping yoki boqim uyi bo'lib e'lon joylang.</p>
+                    <div class="auth__pets">
+                        <span><svg class="icon"><use href="/icons.svg#dog"></use></svg></span>
+                        <span><svg class="icon"><use href="/icons.svg#cat"></use></svg></span>
+                        <span><svg class="icon"><use href="/icons.svg#rabbit"></use></svg></span>
+                        <span><svg class="icon"><use href="/icons.svg#bird"></use></svg></span>
+                    </div>
+                </div>
+
+                <div class="auth-card glass">
+                    <div class="tabs">
+                        <span class="tabs__pill"></span>
+                        <button type="button" class="tab tab--active" data-tab="login">Kirish</button>
+                        <button type="button" class="tab" data-tab="register">Ro'yxatdan o'tish</button>
+                    </div>
+
+                    <form id="login-form" class="form">
+                        <label>Email
+                            <input name="email" type="email" required placeholder="email@example.com">
+                        </label>
+                        <label>Parol
+                            <input name="password" type="password" required minlength="6" placeholder="Kamida 6 ta belgi">
+                        </label>
+                        <button type="submit" class="btn btn--primary btn--block">Kirish</button>
+                    </form>
+
+                    <form id="register-form" class="form hidden">
+                        <label>Ism
+                            <input name="name" type="text" required maxlength="64" placeholder="Ismingiz">
+                        </label>
+                        <label>Email
+                            <input name="email" type="email" required placeholder="email@example.com">
+                        </label>
+                        <label>Parol
+                            <input name="password" type="password" required minlength="6" placeholder="Kamida 6 ta belgi">
+                        </label>
+                        <fieldset class="roles">
+                            <legend>Kim sifatida?</legend>
+                            <label class="role-option">
+                                <input type="radio" name="role" value="adopter" checked>
+                                <span><svg class="icon"><use href="/icons.svg#hand-heart"></use></svg>Asrab oluvchi</span>
+                            </label>
+                            <label class="role-option">
+                                <input type="radio" name="role" value="shelter">
+                                <span><svg class="icon"><use href="/icons.svg#house"></use></svg>Boqim uyi</span>
+                            </label>
+                        </fieldset>
+                        <button type="submit" class="btn btn--primary btn--block">Ro'yxatdan o'tish</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= BOQIM UYI PANELI ================= -->
+        <section id="view-dashboard" class="view hidden">
+            <div class="container page">
+                <div class="page__head">
+                    <span class="section__kicker">Boqim uyi</span>
+                    <h1 class="section__title">Boshqaruv <em>paneli</em></h1>
+                </div>
+
+                <div class="panel glass">
+                    <h2><svg class="icon"><use href="/icons.svg#sparkles"></use></svg>Yangi e'lon qo'shish</h2>
+                    <form id="pet-form" class="form form--grid">
+                        <label>Ismi *
+                            <input name="name" type="text" required maxlength="64" placeholder="Masalan: Momiq">
+                        </label>
+                        <label>Turi *
+                            <select name="species" required></select>
+                        </label>
+                        <label>Zoti
+                            <input name="breed" type="text" maxlength="64" placeholder="Masalan: British">
+                        </label>
+                        <label>Yoshi *
+                            <span class="input-suffix">
+                                <input name="age" type="number" required min="0" max="50" step="1" placeholder="Masalan: 2">
+                                <span class="input-suffix__text">yosh</span>
+                            </span>
+                            <small class="field-hint">1 yoshga to'lmagan bo'lsa, 0 yozing</small>
+                        </label>
+                        <label>Jinsi
+                            <select name="gender">
+                                <option value="">Ko'rsatilmagan</option>
+                                <option value="male">Erkak</option>
+                                <option value="female">Urg'ochi</option>
+                            </select>
+                        </label>
+                        <label>Shahar *
+                            <input name="city" type="text" required maxlength="64" placeholder="Masalan: Toshkent">
+                        </label>
+                        <label class="form__full">Tavsif
+                            <textarea name="description" maxlength="500" rows="3" placeholder="Hayvon haqida qisqacha"></textarea>
+                        </label>
+                        <label class="form__full dropzone" data-dropzone>
+                            <span class="dropzone__icon">
+                                <svg class="icon"><use href="/icons.svg#image-plus"></use></svg>
+                                <img class="dropzone__preview hidden" alt="Tanlangan rasm">
+                            </span>
+                            <span class="dropzone__text">
+                                <b data-file-name>Rasm tanlang</b>
+                                <small>.jpg yoki .png, 5MB gacha · bosing yoki rasmni shu yerga tashlang</small>
+                            </span>
+                            <span class="btn btn--glass btn--small dropzone__btn">
+                                <svg class="icon"><use href="/icons.svg#camera"></use></svg>Fayl tanlash
+                            </span>
+                            <input name="photo" type="file" class="visually-hidden" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+                        </label>
+                        <button type="submit" class="btn btn--primary form__full">E'lonni joylash</button>
+                    </form>
+                </div>
+
+                <div class="panel glass">
+                    <h2><svg class="icon"><use href="/icons.svg#inbox"></use></svg>Kelgan so'rovlar</h2>
+                    <div id="shelter-requests" class="list"></div>
+                </div>
+
+                <div class="panel glass">
+                    <h2><svg class="icon"><use href="/icons.svg#paw-print"></use></svg>Mening e'lonlarim</h2>
+                    <div id="my-pets" class="list"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ASRAB OLUVCHINING SO'ROVLARI ================= -->
+        <section id="view-requests" class="view hidden">
+            <div class="container page">
+                <div class="page__head">
+                    <span class="section__kicker">Asrab oluvchi</span>
+                    <h1 class="section__title">Mening <em>so'rovlarim</em></h1>
+                </div>
+                <div class="panel glass">
+                    <div id="my-requests" class="list"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= FOOTER (barcha sahifalarda) ================= -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__top">
+                <div class="footer__brand">
+                    <a href="#pets" class="logo">
+                        <span class="logo__icon"><svg class="icon"><use href="/icons.svg#paw-print"></use></svg></span>
+                        <span>Hayvonlar<b>Uyi</b></span>
+                    </a>
+                    <p>Uy hayvonlariga mehribon oila topishga yordam beradigan platforma. Har bir do'st o'z uyiga loyiq.</p>
+                </div>
+
+                <nav class="footer__nav" aria-label="Sahifalar">
+                    <span class="footer__title">Sahifalar</span>
+                    <button type="button" data-scroll-to="catalog"><svg class="icon"><use href="/icons.svg#paw-print"></use></svg>E'lonlar</button>
+                    <button type="button" data-scroll-to="how"><svg class="icon"><use href="/icons.svg#sparkles"></use></svg>Qanday ishlaydi</button>
+                    <a href="#auth" data-auth-tab="register"><svg class="icon"><use href="/icons.svg#user"></use></svg>Ro'yxatdan o'tish</a>
+                    <a href="#auth" data-auth-tab="register" data-role="shelter"><svg class="icon"><use href="/icons.svg#house"></use></svg>Boqim uyi bo'lish</a>
+                </nav>
+
+                <nav class="footer__nav" aria-label="Loyiha">
+                    <span class="footer__title">Loyiha</span>
+                    <a href="/api-docs" target="_blank" rel="noopener"><svg class="icon"><use href="/icons.svg#layout-dashboard"></use></svg>API hujjatlari (Swagger)</a>
+                    <div class="footer__tags">
+                        <span>Node.js</span><span>Express</span><span>MongoDB</span><span>Zod</span>
+                        <span>ImageKit</span><span>Nodemailer</span><span>Three.js</span>
+                    </div>
+                </nav>
+            </div>
+
+            <div class="footer__bottom">
+                <span class="footer__copy">© 2026 Hayvonlar Uyi · Mini Loyiha 6</span>
+                <span class="author">
+                    <span class="author__label">Muallif</span>
+                    <span class="author__sep">|</span>
+                    <span class="author__name">ILXOMOV BEXRUZ</span>
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <div id="modal" class="modal hidden">
+        <div class="modal__box">
+            <button type="button" class="modal__close" aria-label="Yopish">×</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/app.js"></script>
+    <script type="module" src="/js/effects.js"></script>
+</body>
+</html>

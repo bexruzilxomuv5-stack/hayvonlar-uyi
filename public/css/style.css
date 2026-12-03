@@ -1214,7 +1214,7 @@ input:focus, select:focus, textarea:focus {
     animation: fallbackFloat 5s ease-in-out infinite;
 }
 .hero__fallback-chip .icon { width: 32px; height: 32px; }
-.hero__fallback-chip--1 { top: 0; left: -10px; color: var(--pink); animation-delay: -1s; transform: rotate(-12deg); }
+.hero__fallback-chip--1 { bottom: -6px; left: 6px; color: var(--pink); animation-delay: -1s; }
 .hero__fallback-chip--2 { top: 20px; right: -20px; color: #ffd166; animation-delay: -2.5s; }
 .hero__fallback-chip--3 { bottom: 10px; right: 10px; color: var(--violet); animation-delay: -3.7s; }
 
@@ -1234,3 +1234,18 @@ input:focus, select:focus, textarea:focus {
 }
 
 @media (max-width: 560px) { .hero__canvas.is-ready { opacity: 0.7; } }
+
+/* o'rta kenglikdagi ekranlarda bezak matnga tegmasligi uchun kichikroq va chetroqda */
+@media (min-width: 901px) and (max-width: 1500px) {
+    .hero__fallback { width: 300px; height: 300px; right: 3%; }
+    .hero__fallback-chip { width: 60px; height: 60px; border-radius: 18px; }
+    .hero__fallback-chip .icon { width: 26px; height: 26px; }
+}
+@media (min-width: 1501px) {
+    .hero__fallback { right: 5%; }
+}
+/* noutbuk ekranlarida (sarlavha keng): bezak xira fon bo'lib, matn ortida turadi, kichik ikonkalar yashiriladi */
+@media (min-width: 901px) and (max-width: 1500px) {
+    .hero__fallback { opacity: 0.4; right: 2%; }
+    .hero__fallback-chip { display: none; }
+}

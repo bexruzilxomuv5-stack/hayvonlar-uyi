@@ -188,14 +188,17 @@ async function initHero3D() {
     try {
         THREE = await import('/vendor/three/three.module.js')
     } catch {
-        return // kutubxona yuklanmasa, gradient fon qoladi
+        console.warn("3D kutubxona yuklanmadi, oddiy bezak ko'rsatiladi")
+        return
     }
 
     let renderer
     try {
         renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true })
     } catch {
-        return // WebGL qo'llab-quvvatlanmasa
+        // brauzerda WebGL o'chiq (masalan, "graphics acceleration" o'chirilgan): oddiy bezak qoladi
+        console.warn("WebGL ishlamayapti, 3D o'rniga oddiy bezak ko'rsatiladi")
+        return
     }
     // katta ekranda 2x sifat juda og'ir (1920px ekranda 3840x2160 chizish): 1.5 dan oshirmaymiz
     let pixelRatio = Math.min(devicePixelRatio, 1.5)
@@ -363,6 +366,11 @@ async function initHero3D() {
         root.position.y = scroll * 2.4
 
         renderer.render(scene, camera)
+        // birinchi kadr chizildi: oddiy bezakni yashirib, 3D'ni ko'rsatamiz
+        if (!canvas.classList.contains('is-ready')) {
+            canvas.classList.add('is-ready')
+            canvas.closest('.hero')?.classList.add('hero--3d')
+        }
     }
 
     if (reduceMotion) {

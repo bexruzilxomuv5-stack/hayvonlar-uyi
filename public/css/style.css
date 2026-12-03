@@ -694,7 +694,7 @@ input:focus, select:focus, textarea:focus {
     .header__inner { justify-content: center; }
     .nav { justify-content: center; }
     .hero { padding-top: 150px; }
-    .hero__canvas { opacity: 0.7; }
+    .hero__canvas.is-ready { opacity: 0.7; }
     .hero__text { font-size: 16px; }
     .filters { border-radius: var(--radius); }
     .section { padding: 60px 16px; }
@@ -1168,3 +1168,69 @@ input:focus, select:focus, textarea:focus {
 .hero__blob--3 { width: 460px; height: 460px; background: radial-gradient(circle, var(--pink) 0%, rgba(255, 95, 143, 0.3) 35%, transparent 68%); opacity: 0.4; }
 .auth__orb { filter: none; width: 560px; height: 560px; top: -150px; left: -150px; background: radial-gradient(circle, var(--pink) 0%, rgba(255, 122, 61, 0.3) 40%, transparent 70%); }
 .step::before { filter: none; width: 320px; height: 320px; top: -140px; right: -140px; background: radial-gradient(circle, var(--pink) 0%, transparent 65%); }
+
+/* =========================================================
+   3D yuklanguncha / WebGL bo'lmasa ko'rinadigan bezak
+   ========================================================= */
+.hero__fallback {
+    position: absolute;
+    top: 50%;
+    right: 9%;
+    width: 380px;
+    height: 380px;
+    transform: translateY(-50%);
+    z-index: 1;
+    pointer-events: none;
+    transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+}
+.hero--3d .hero__fallback { opacity: 0; transform: translateY(-50%) scale(0.85); }
+.hero__canvas { opacity: 0; transition: opacity 1s var(--ease); }
+.hero__canvas.is-ready { opacity: 1; }
+
+.hero__fallback-paw {
+    position: absolute;
+    inset: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--gradient);
+    box-shadow: 0 30px 80px rgba(255, 95, 143, 0.45), inset 0 -20px 50px rgba(0, 0, 0, 0.25), inset 0 20px 40px rgba(255, 255, 255, 0.25);
+    animation: fallbackFloat 6s ease-in-out infinite;
+}
+.hero__fallback-paw .icon { width: 55%; height: 55%; color: #fff; stroke-width: 1.6; filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.25)); }
+
+.hero__fallback-chip {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 74px;
+    height: 74px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border-strong);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: var(--shadow);
+    animation: fallbackFloat 5s ease-in-out infinite;
+}
+.hero__fallback-chip .icon { width: 32px; height: 32px; }
+.hero__fallback-chip--1 { top: 0; left: -10px; color: var(--pink); animation-delay: -1s; transform: rotate(-12deg); }
+.hero__fallback-chip--2 { top: 20px; right: -20px; color: #ffd166; animation-delay: -2.5s; }
+.hero__fallback-chip--3 { bottom: 10px; right: 10px; color: var(--violet); animation-delay: -3.7s; }
+
+@keyframes fallbackFloat {
+    0%, 100% { translate: 0 0; rotate: 0deg; }
+    50% { translate: 0 -16px; rotate: 4deg; }
+}
+
+@media (max-width: 900px) {
+    .hero__fallback { width: 220px; height: 220px; top: 120px; right: -30px; transform: none; opacity: 0.55; }
+    .hero--3d .hero__fallback { opacity: 0; transform: scale(0.85); }
+    .hero__fallback-chip { width: 50px; height: 50px; border-radius: 16px; }
+    .hero__fallback-chip .icon { width: 22px; height: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hero__fallback-paw, .hero__fallback-chip { animation: none; }
+}
+
+@media (max-width: 560px) { .hero__canvas.is-ready { opacity: 0.7; } }

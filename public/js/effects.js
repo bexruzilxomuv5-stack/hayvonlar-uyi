@@ -9,6 +9,17 @@ const header = document.getElementById('header')
 const parallaxEls = [...document.querySelectorAll('[data-parallax]')]
 const petsView = document.getElementById('view-pets')
 
+// scroll hodisasi sekundiga 100+ marta kelishi mumkin: ishni kadrga bir marta bajaramiz
+let scrollQueued = false
+function queueScroll() {
+    if (scrollQueued) return
+    scrollQueued = true
+    requestAnimationFrame(() => {
+        scrollQueued = false
+        onScroll()
+    })
+}
+
 function onScroll() {
     const max = document.documentElement.scrollHeight - innerHeight
     progress.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`
@@ -20,7 +31,7 @@ function onScroll() {
         })
     }
 }
-addEventListener('scroll', onScroll, { passive: true })
+addEventListener('scroll', queueScroll, { passive: true })
 addEventListener('hashchange', () => requestAnimationFrame(onScroll))
 onScroll()
 
@@ -65,12 +76,17 @@ if (finePointer && !reduceMotion) {
     const mouse = { x: innerWidth / 2, y: innerHeight / 2 }
     const ringPos = { ...mouse }
     let visible = false
+    let running = false
 
     addEventListener('pointermove', (e) => {
         if (e.pointerType !== 'mouse') return
         mouse.x = e.clientX
         mouse.y = e.clientY
         dot.style.transform = `translate(${mouse.x}px, ${mouse.y}px)`
+        if (!running) {
+            running = true
+            requestAnimationFrame(loop)
+        }
         if (!visible) {
             visible = true
             body.classList.add('has-cursor')
@@ -90,18 +106,30 @@ if (finePointer && !reduceMotion) {
         body.classList.toggle('cursor-hover', !onCard && !!onInteractive)
     })
 
-    const loop = () => {
-        ringPos.x += (mouse.x - ringPos.x) * 0.18
-        ringPos.y += (mouse.y - ringPos.y) * 0.18
+    // halqa sichqonchaga yetib olgach, sikl to'xtaydi (bo'sh turganda protsessorni band qilmaydi)
+    function loop() {
+        const dx = mouse.x - ringPos.x
+        const dy = mouse.y - ringPos.y
+        ringPos.x += dx * 0.18
+        ringPos.y += dy * 0.18
         ring.style.transform = `translate(${ringPos.x}px, ${ringPos.y}px)`
-        requestAnimationFrame(loop)
+        if (Math.abs(dx) + Math.abs(dy) > 0.3) {
+            requestAnimationFrame(loop)
+        } else {
+            running = false
+        }
     }
-    loop()
 }
 
 // ---------- Magnit tugmalar ----------
 if (finePointer && !reduceMotion) {
-    document.addEventListener('pointermove', (e) => {
+    let lastEvent = null
+    let queued = false
+
+    // o'lchamlarni har harakatda emas, kadrga bir marta hisoblaymiz
+    function updateMagnets() {
+        queued = false
+        const e = lastEvent
         document.querySelectorAll('.magnetic').forEach((btn) => {
             const rect = btn.getBoundingClientRect()
             const cx = rect.left + rect.width / 2
@@ -109,8 +137,17 @@ if (finePointer && !reduceMotion) {
             const dx = e.clientX - cx
             const dy = e.clientY - cy
             const inside = Math.abs(dx) < rect.width / 2 + 30 && Math.abs(dy) < rect.height / 2 + 30
-            btn.style.transform = inside ? `translate(${dx * 0.25}px, ${dy * 0.35}px)` : ''
+            const next = inside ? `translate(${dx * 0.25}px, ${dy * 0.35}px)` : ''
+            if (btn.style.transform !== next) btn.style.transform = next
         })
+    }
+
+    document.addEventListener('pointermove', (e) => {
+        lastEvent = e
+        if (!queued) {
+            queued = true
+            requestAnimationFrame(updateMagnets)
+        }
     })
 }
 
@@ -160,7 +197,9 @@ async function initHero3D() {
     } catch {
         return // WebGL qo'llab-quvvatlanmasa
     }
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
+    // katta ekranda 2x sifat juda og'ir (1920px ekranda 3840x2160 chizish): 1.5 dan oshirmaymiz
+    let pixelRatio = Math.min(devicePixelRatio, 1.5)
+    renderer.setPixelRatio(pixelRatio)
     renderer.toneMapping = THREE.ACESFilmicToneMapping
 
     const scene = new THREE.Scene()
@@ -331,7 +370,28 @@ async function initHero3D() {
         return
     }
 
-    renderer.setAnimationLoop(() => {
-        if (inView && !petsView.classList.contains('hidden')) frame()
+    // Kompyuter sekin bo'lsa, sifatni avtomatik pasaytiramiz:
+    // dastlabki 90 kadrning o'rtacha vaqti 22ms dan oshsa (≈45 FPS dan past), piksel zichligini 1 ga tushiramiz
+    let samples = 0
+    let total = 0
+    let last = 0
+
+    renderer.setAnimationLoop((now) => {
+        if (!inView || petsView.classList.contains('hidden') || document.hidden) {
+            last = 0
+            return
+        }
+        frame()
+
+        if (last && samples < 90 && pixelRatio > 1) {
+            total += now - last
+            samples++
+            if (samples === 90 && total / samples > 22) {
+                pixelRatio = 1
+                renderer.setPixelRatio(pixelRatio)
+                resize()
+            }
+        }
+        last = now
     })
 }
